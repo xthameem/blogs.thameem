@@ -1,0 +1,93 @@
+:root {
+  --bg: #0b0c10;
+  --panel: #121318;
+  --text: #e6e6e6;
+  --muted: #a8acb3;
+  --brand: #4f8cff;
+  --ring: rgba(79,140,255,.35);
+}
+
+/* light theme */
+html.light {
+  --bg: #f7f7fb;
+  --panel: #ffffff;
+  --text: #0f1720;
+  --muted: #5b6472;
+  --brand: #2b6cff;
+  --ring: rgba(43,108,255,.25);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.brand { font-weight: 700; letter-spacing: .2px; }
+
+.nav { display: flex; gap: 14px; align-items: center; }
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  opacity: .9;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.nav a[aria-current="page"] { background: var(--panel); box-shadow: 0 0 0 1px var(--ring) inset; }
+.nav a:hover { color: white; background: rgba(255,255,255,.06); }
+.toggle { background: var(--panel); color: var(--text); border: 1px solid transparent; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.intro h1 { margin: 0 0 8px; font-size: 28px; }
+.intro p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+.sidebar h2 { margin: 0 0 8px; font-size: 18px; }
+.post-list { display: flex; flex-direction: column; gap: 6px; }
+.post-list a { color: var(--text); text-decoration: none; padding: 8px 10px; border-radius: 10px; }
+.post-list a:hover, .post-list a[aria-current="true"] { background: rgba(255,255,255,.06); }
+
+.post-header h1 { margin: 0; font-size: 26px; }
+.post-body { line-height: 1.75; color: var(--muted); }
+.post-body h2, .post-body h3 { color: var(--text); }
+.post-body pre { background: #0a0b0f; padding: 14px; border-radius: 12px; overflow: auto; }
+
+.footer { padding: 30px 0 50px; color: var(--muted); text-align: center; }
+
+@media (max-width: 800px) {
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+
